@@ -25,7 +25,7 @@
   </a>
   &nbsp;&nbsp;&nbsp;&nbsp;
 
-  <a href="[https://parmesh-bhatt.vercel.app](https://www.parmeshbhatt.com/)">
+  <a href="https://www.parmeshbhatt.com/">
     <img
       src="https://img.icons8.com/ios/64/ffffff/globe--v1.png"
       width="34"
