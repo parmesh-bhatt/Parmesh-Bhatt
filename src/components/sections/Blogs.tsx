@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
-import { ArrowUpRight, BookOpen } from "lucide-react"
+import { ArrowRight, ArrowUpRight, BookOpen } from "lucide-react"
 import { motion } from "framer-motion"
+import { Button } from "@/components/ui/button"
 import { SectionHeading } from "@/components/SectionHeading"
 import { snappySpring } from "@/lib/animations"
 
@@ -11,7 +12,10 @@ type BlogPost = {
   description?: string
 }
 
-const BLOG_URL = "https://blogs.parmeshbhatt.com"
+const BLOG_URL =
+  typeof window !== "undefined" && window.location.hostname === "localhost"
+    ? "/blogs"
+    : "https://blogs.parmeshbhatt.com"
 const HASHNODE_URL = "https://parmesh-bhatt.hashnode.dev"
 const FALLBACK_POSTS: BlogPost[] = [
   {
@@ -67,7 +71,7 @@ export default function Blogs() {
             : posts.map((post, index) => (
               <motion.a
               key={post.link || post.title}
-              href={post.link}
+              href={`${BLOG_URL}/${post.link?.split("/").pop() || ""}`}
               target="_blank"
               rel="noopener noreferrer"
               initial={{ opacity: 0, y: 12 }}
@@ -94,14 +98,21 @@ export default function Blogs() {
         </div>
 
         <div className="mt-6 text-center">
-          <a
-            href={BLOG_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-highlight hover:underline"
+          <motion.div
+            whileHover={{ y: -2, transition: { duration: 0.2, ease: "easeOut" } }}
+            whileTap={{ scale: 0.98 }}
           >
-            Show more <ArrowUpRight className="h-4 w-4" />
-          </a>
+            <Button
+              size="lg"
+              onClick={() => {
+                window.location.href = BLOG_URL
+              }}
+              className="relative overflow-hidden group bg-gradient-to-r from-orange-600 via-orange-500 to-amber-500 hover:from-orange-500 hover:to-amber-400 text-white font-semibold px-7 py-3.5 rounded-xl sheryians-btn-glow transition-all duration-300 cursor-pointer border-0 shadow-lg"
+            >
+              Show more
+              <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1.5 transition-transform" />
+            </Button>
+          </motion.div>
         </div>
       </div>
     </section>

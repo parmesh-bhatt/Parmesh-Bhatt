@@ -47,7 +47,7 @@ export default function Navbar() {
   }, [])
 
   useEffect(() => {
-    const sections = navLinks.map((l) => l.href)
+    const sections = [...navLinks.map((l) => l.href), "blogs"]
     const observers: IntersectionObserver[] = []
 
     sections.forEach((id) => {
@@ -105,7 +105,12 @@ export default function Navbar() {
           <li>
             <button
               onClick={() => handleNavClick("blogs")}
-              className="px-2.5 lg:px-3 py-1.5 text-xs lg:text-sm rounded-full text-muted-foreground hover:text-foreground font-medium cursor-pointer"
+              className={cn(
+                "px-2.5 lg:px-3 py-1.5 text-xs lg:text-sm rounded-full transition-colors duration-200 cursor-pointer",
+                activeSection === "blogs"
+                  ? "text-orange-600 dark:text-orange-400 font-bold"
+                  : "text-muted-foreground hover:text-foreground font-medium"
+              )}
             >
               Blogs
             </button>
