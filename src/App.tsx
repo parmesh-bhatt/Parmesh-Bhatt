@@ -7,14 +7,13 @@ import About from "@/components/sections/About"
 import Skills from "@/components/sections/Skills"
 import Projects from "@/components/sections/Projects"
 import Experience from "@/components/sections/Experience"
-import Education from "@/components/sections/Education"
-import Resume from "@/components/sections/Resume"
 import Contact from "@/components/sections/Contact"
 import { Toaster } from "@/components/ui/sonner"
 import { smoothEase } from "@/lib/animations"
 
 export default function App() {
   const [showScrollTop, setShowScrollTop] = useState(false)
+  const isBlockedRoute = /^\/education\/?$/i.test(window.location.pathname)
 
   // Framer Motion Scroll Progress
   const { scrollYProgress } = useScroll()
@@ -36,6 +35,21 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: "smooth" })
   }
 
+  if (isBlockedRoute) {
+    return (
+      <div className="flex min-h-screen flex-col items-center justify-center bg-background px-4 text-center">
+        <h1 className="text-6xl font-bold text-foreground">404</h1>
+        <p className="mt-2 text-muted-foreground">Page not found.</p>
+        <a
+          href="/"
+          className="mt-6 rounded-full bg-gradient-to-r from-orange-600 via-orange-500 to-amber-500 px-5 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90"
+        >
+          Go home
+        </a>
+      </div>
+    )
+  }
+
   return (
     <div className="relative min-h-screen bg-background overflow-hidden">
       {/* Scroll Progress Bar */}
@@ -54,8 +68,6 @@ export default function App() {
         <Skills />
         <Projects />
         <Experience />
-        <Education />
-        <Resume />
         <Contact />
       </main>
       <footer className="relative z-10 border-t border-border bg-background/50 backdrop-blur-sm">

@@ -1,21 +1,7 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node"
-import nodemailer from "nodemailer"
+import { Resend } from "resend"
 
-const SMTP_SERVER_HOST = process.env.SMTP_SERVER_HOST
-const SMTP_SERVER_USERNAME = process.env.SMTP_SERVER_USERNAME
-const SMTP_SERVER_PASSWORD = process.env.SMTP_SERVER_PASSWORD
-const SITE_MAIL_RECIEVER = process.env.SITE_MAIL_RECIEVER
-
-const transporter = nodemailer.createTransport({
-  service: "gmail",
-  host: SMTP_SERVER_HOST,
-  port: 587,
-  secure: false, // Use false for port 587, or true for port 465
-  auth: {
-    user: SMTP_SERVER_USERNAME,
-    pass: SMTP_SERVER_PASSWORD,
-  },
-})
+const resend = new Resend(process.env.RESEND_API_KEY)
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   // CORS headers
@@ -37,33 +23,34 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   const { email, name, subject, message } = req.body
 
-  if (!email || !name || !subject || !message) {
-    return res.status(400).json({ error: "Missing required fields" })
+  if (!email || !name || !message) {
+    return res.status(400).json({ error: "Name, email, and message are required" })
   }
 
   try {
-    const isVerified = await transporter.verify()
-    if (!isVerified) {
-      throw new Error("Failed to connect to mail server")
-    }
-
-    const info = await transporter.sendMail({
-      from: email,
-      to: SITE_MAIL_RECIEVER,
-      subject: `[Portfolio Contact] ${subject}`,
-      text: `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`,
-      html: `
-        <h3>New Portfolio Contact Message</h3>
-        <p><strong>Name:</strong> ${name}</p>
-        <p><strong>Email:</strong> ${email}</p>
-        <p><strong>Subject:</strong> ${subject}</p>
-        <p><strong>Message:</strong></p>
-        <p style="white-space: pre-wrap;">${message}</p>
-      `,
+    const submittedAt = new Date().toLocaleString("en-IN", {
+      timeZone: "Asia/Kolkata",
+      dateStyle: "medium",
+      timeStyle: "short",
     })
 
-    console.log("Message Sent", info.messageId)
-    return res.status(200).json({ success: true, messageId: info.messageId })
+    const { data, error } = await resend.emails.send({
+      from: "Portfolio Contact <noreply@parmeshbhatt.com>",
+      to: ["contact@parmeshbhatt.com"],
+      replyTo: email,
+      subject: `New Portfolio Message: ${subject || "General Inquiry"}`,
+      template: {
+        id: process.env.TEMPLATE_ID!,
+        variables: { name, email, subject: subject || "General Inquiry", submittedAt, message },
+      },
+    })
+
+    if (error) {
+      console.error("Resend failed:", error)
+      return res.status(400).json({ error: error.message })
+    }
+
+    return res.status(200).json({ success: true, id: data?.id })
   } catch (error) {
     const err = error instanceof Error ? error : new Error(String(error))
     console.error("Mail sending failed:", err)

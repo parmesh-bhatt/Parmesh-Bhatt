@@ -37,7 +37,7 @@
     <script>
       ;(function () {
         try {
-          var stored = localStorage.getItem("vite-ui-theme") || "system"
+          var stored = localStorage.getItem("vite-ui-theme") || "light"
           var isDark =
             stored === "dark" ||
             (stored === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches)
