@@ -2,8 +2,8 @@ import { useEffect, useState } from "react"
 import { ArrowLeft, Calendar, Loader2 } from "lucide-react"
 import { ModeToggle } from "@/components/mode-toggle"
 import { navigateTo } from "@/lib/navigation"
-
-type BlogPost = { title?: string; link?: string; date?: string; content?: string; description?: string }
+import { getBlogPosts } from "@/lib/blog-cache"
+import type { BlogPost } from "@/types/blog"
 
 const BLOGS_BASE =
   typeof window !== "undefined" && window.location.hostname === "localhost"
@@ -14,8 +14,8 @@ export default function BlogPostPage({ slug }: { slug: string }) {
   const [post, setPost] = useState<BlogPost | null>(null)
 
   useEffect(() => {
-    fetch("/api/blogs")
-      .then((response) => (response.ok ? response.json() : []))
+    window.scrollTo({ top: 0, behavior: "instant" })
+    getBlogPosts()
       .then((posts: BlogPost[]) => setPost(posts.find((item) => item.link?.split("/").pop() === slug) || null))
   }, [slug])
 
