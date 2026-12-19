@@ -14,9 +14,14 @@ export default function BlogPostPage({ slug }: { slug: string }) {
   const [post, setPost] = useState<BlogPost | null>(null)
 
   useEffect(() => {
+    const previousTitle = document.title
+    document.title = "Blog Detail - Parmesh Bhatt"
     window.scrollTo({ top: 0, behavior: "instant" })
     getBlogPosts()
       .then((posts: BlogPost[]) => setPost(posts.find((item) => item.link?.split("/").pop() === slug) || null))
+    return () => {
+      document.title = previousTitle
+    }
   }, [slug])
 
   return (

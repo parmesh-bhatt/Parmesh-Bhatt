@@ -16,11 +16,16 @@ export default function BlogArchive() {
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid")
 
   useEffect(() => {
+    const previousTitle = document.title
+    document.title = "Blogs - Parmesh Bhatt"
     window.scrollTo({ top: 0, behavior: "instant" })
     getBlogPosts()
       .then((items) => setPosts(Array.isArray(items) ? items : []))
       .catch(() => setPosts([]))
       .finally(() => setIsLoading(false))
+    return () => {
+      document.title = previousTitle
+    }
   }, [])
 
   return (
