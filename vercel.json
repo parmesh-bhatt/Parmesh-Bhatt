@@ -2,5 +2,6 @@
   "framework": "vite",
   "devCommand": "npm run dev -- --port $PORT",
   "buildCommand": "pnpm run build",
-  "installCommand": "corepack enable && pnpm install"
+  "installCommand": "corepack enable && pnpm install",
+  "rewrites": [{ "source": "/blogs", "destination": "/" }]
 }

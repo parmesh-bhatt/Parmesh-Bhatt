@@ -182,14 +182,14 @@ export default function Contact() {
           subtitle="Looking for an engineer to architect your backend or build full-stack web solutions? Let's connect."
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-14">
+        <div className="mx-auto grid w-full grid-cols-1 items-start gap-10 md:grid-cols-[minmax(0,45fr)_minmax(0,55fr)] lg:gap-14">
           {/* Contact Information & Channels */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-40px" }}
             transition={snappySpring}
-            className="md:col-span-5 space-y-6 will-change-transform"
+            className="space-y-6 will-change-transform"
           >
             <div>
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-highlight/10 text-highlight text-xs font-semibold uppercase tracking-wider mb-3">
@@ -268,9 +268,9 @@ export default function Contact() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-40px" }}
             transition={{ ...snappySpring, delay: 0.05 }}
-            className="md:col-span-7 will-change-transform"
+            className="will-change-transform"
           >
-            <div className="p-6 sm:p-8 rounded-2xl border border-border/80 dark:border-white/10 bg-card shadow-lg relative overflow-hidden">
+            <div className="w-full p-6 sm:p-8 rounded-2xl border border-border/80 dark:border-white/10 bg-card shadow-lg relative overflow-hidden">
               {isSuccess && (
                 <motion.div
                   initial={{ opacity: 0, y: -10 }}
@@ -286,6 +286,13 @@ export default function Contact() {
               )}
 
               <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
+                <div className="space-y-1">
+                  <h3 className="text-xl font-semibold tracking-tight text-foreground">Send a message</h3>
+                  <p className="text-sm text-muted-foreground">
+                    Tell me a little about your project or just say hi.
+                  </p>
+                </div>
+
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <Label htmlFor="name" className="text-xs font-semibold text-foreground">
@@ -294,6 +301,7 @@ export default function Contact() {
                     <Input
                       id="name"
                       placeholder="e.g. Alex Morgan"
+                      disabled={isSubmitting}
                       {...register("name")}
                       aria-invalid={!!errors.name}
                       aria-describedby={errors.name ? "name-error" : undefined}
@@ -315,6 +323,7 @@ export default function Contact() {
                       id="email"
                       type="email"
                       placeholder="alex@company.com"
+                      disabled={isSubmitting}
                       {...register("email")}
                       aria-invalid={!!errors.email}
                       aria-describedby={errors.email ? "email-error" : undefined}
@@ -336,6 +345,7 @@ export default function Contact() {
                   <Input
                     id="subject"
                     placeholder="Project Inquiry / Job Opportunity"
+                    disabled={isSubmitting}
                     {...register("subject")}
                     aria-invalid={!!errors.subject}
                     aria-describedby={errors.subject ? "subject-error" : undefined}
@@ -356,11 +366,12 @@ export default function Contact() {
                   <Textarea
                     id="message"
                     placeholder="Tell me about your project, timeline, or engineering goals..."
-                    rows={5}
+                    rows={8}
+                    disabled={isSubmitting}
                     {...register("message")}
                     aria-invalid={!!errors.message}
                     aria-describedby={errors.message ? "message-error" : undefined}
-                    className={`rounded-xl transition-colors resize-none ${errors.message ? "border-destructive focus-visible:ring-destructive" : ""
+                    className={`h-40 min-h-40 rounded-xl transition-colors resize-none ${errors.message ? "border-destructive focus-visible:ring-destructive" : ""
                       }`}
                   />
                   {errors.message && (

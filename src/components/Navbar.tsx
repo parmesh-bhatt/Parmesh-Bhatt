@@ -81,13 +81,13 @@ export default function Navbar() {
           <span className="text-foreground">
             Parmesh{" "}
             <span className="bg-gradient-to-r from-orange-500 via-orange-400 to-amber-400 bg-clip-text text-transparent">
-              Bhatt
+              Bhatt.
             </span>
           </span>
         </button>
 
         <ul className="hidden md:flex items-center gap-0.5 lg:gap-1">
-          {navLinks.map((link) => (
+          {navLinks.slice(0, -1).map((link) => (
             <li key={link.href}>
               <button
                 onClick={() => handleNavClick(link.href)}
@@ -102,6 +102,27 @@ export default function Navbar() {
               </button>
             </li>
           ))}
+          <li>
+            <button
+              onClick={() => handleNavClick("blogs")}
+              className="px-2.5 lg:px-3 py-1.5 text-xs lg:text-sm rounded-full text-muted-foreground hover:text-foreground font-medium cursor-pointer"
+            >
+              Blogs
+            </button>
+          </li>
+          <li>
+            <button
+              onClick={() => handleNavClick("contact")}
+              className={cn(
+                "px-2.5 lg:px-3 py-1.5 text-xs lg:text-sm rounded-full transition-colors duration-200 cursor-pointer",
+                activeSection === "contact"
+                  ? "text-orange-600 dark:text-orange-400 font-bold"
+                  : "text-muted-foreground hover:text-foreground font-medium"
+              )}
+            >
+              Contact
+            </button>
+          </li>
         </ul>
 
         <div className="flex items-center gap-1">
@@ -146,7 +167,7 @@ export default function Navbar() {
 
               {/* Numbered Navigation Items */}
               <nav className="flex flex-col space-y-4 my-auto py-4">
-                {navLinks.map((link, i) => {
+                {navLinks.slice(0, -1).map((link, i) => {
                   const num = String(i + 1).padStart(2, "0")
                   const isActive = activeSection === link.href
                   return (
@@ -178,6 +199,21 @@ export default function Navbar() {
                     </button>
                   )
                 })}
+                <button onClick={() => handleNavClick("blogs")} className="group flex items-baseline gap-4 text-left cursor-pointer transition-all duration-200">
+                  <span className="text-xs font-semibold tracking-wider font-mono text-highlight/70">06</span>
+                  <span className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground group-hover:text-highlight group-hover:translate-x-1 transition-all">
+                    Blogs
+                  </span>
+                </button>
+                <button
+                  onClick={() => handleNavClick("contact")}
+                  className="group flex items-baseline gap-4 text-left cursor-pointer transition-all duration-200"
+                >
+                  <span className="text-xs font-semibold tracking-wider font-mono text-highlight/70">07</span>
+                  <span className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground group-hover:text-highlight group-hover:translate-x-1 transition-all">
+                    Contact
+                  </span>
+                </button>
               </nav>
 
               {/* Bottom Footer Details */}
