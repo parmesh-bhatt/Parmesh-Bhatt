@@ -144,7 +144,21 @@ export default function Hero() {
           transition={{ ...snappySpring, delay: 0.05 }}
           className="text-lg md:text-xl font-medium text-muted-foreground mb-2 tracking-wide will-change-transform"
         >
-          Hi👋, I'm
+          Hi
+          <motion.span
+            className="inline-block origin-[70%_70%] ml-1"
+            animate={{ rotate: [0, 14, -8, 14, -4, 10, 0, 0] }}
+            transition={{
+              duration: 2.2,
+              repeat: Infinity,
+              repeatDelay: 1,
+              ease: "easeInOut",
+            }}
+            aria-hidden="true"
+          >
+            👋
+          </motion.span>
+          , I'm
         </motion.p>
 
         {/* Name — curtain reveal */}

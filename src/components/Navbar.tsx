@@ -21,8 +21,6 @@ const navLinks = [
   { href: "skills", label: "Skills" },
   { href: "projects", label: "Projects" },
   { href: "experience", label: "Experience" },
-  { href: "education", label: "Education" },
-  { href: "resume", label: "Resume" },
   { href: "contact", label: "Contact" },
 ]
 
@@ -107,14 +105,6 @@ export default function Navbar() {
         </ul>
 
         <div className="flex items-center gap-1">
-          <Button
-            variant="ghost"
-            size="sm"
-            className="hidden md:inline-flex h-8 px-3 text-xs font-semibold rounded-full text-foreground hover:text-orange-600 dark:hover:text-orange-400 hover:bg-orange-500/10 dark:hover:bg-white/10 transition-colors cursor-pointer"
-            onClick={() => handleNavClick("resume")}
-          >
-            Resume
-          </Button>
           <ModeToggle />
 
           <Sheet open={open} onOpenChange={setOpen}>

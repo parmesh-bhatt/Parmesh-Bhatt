@@ -85,8 +85,8 @@ const contactDetails = [
   {
     icon: Mail,
     label: "Direct Email",
-    value: "parmeshbhatt.dev@gmail.com",
-    href: "mailto:parmeshbhatt.dev@gmail.com",
+    value: "contact@parmeshbhatt.com",
+    href: "mailto:contact@parmeshbhatt.com",
     badge: "Fastest response",
   },
   {
@@ -169,7 +169,7 @@ export default function Contact() {
       console.error("Error submitting contact form:", err)
       toast.error("Message delivery failed", {
         description:
-          err.message || "Please try again later or email me directly at parmeshbhatt.dev@gmail.com",
+          err.message || "Please try again later or email me directly at contact@parmeshbhatt.com",
       })
     }
   }
