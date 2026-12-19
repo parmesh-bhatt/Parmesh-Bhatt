@@ -2,8 +2,8 @@ import { useEffect, useState } from "react"
 import { ArrowUpRight, BookOpen, Grid2X2, List, Loader2 } from "lucide-react"
 import { ModeToggle } from "@/components/mode-toggle"
 import { navigateTo } from "@/lib/navigation"
-
-type BlogPost = { title?: string; link?: string; date?: string; description?: string }
+import { getBlogPosts } from "@/lib/blog-cache"
+import type { BlogPost } from "@/types/blog"
 
 const BLOGS_BASE =
   typeof window !== "undefined" && window.location.hostname === "localhost"
@@ -16,8 +16,8 @@ export default function BlogArchive() {
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid")
 
   useEffect(() => {
-    fetch("/api/blogs")
-      .then((response) => (response.ok ? response.json() : []))
+    window.scrollTo({ top: 0, behavior: "instant" })
+    getBlogPosts()
       .then((items) => setPosts(Array.isArray(items) ? items : []))
       .catch(() => setPosts([]))
       .finally(() => setIsLoading(false))
@@ -49,7 +49,7 @@ export default function BlogArchive() {
               <p className="text-sm font-semibold text-highlight">THE ARCHIVE</p>
               <h2 className="mt-1 text-2xl font-bold">All posts</h2>
             </div>
-            <div className="flex items-center gap-3">
+            <div className="hidden items-center gap-3 sm:flex">
               <div className="flex rounded-lg border border-border bg-card p-1" role="group" aria-label="Blog view">
                 <button type="button" onClick={() => setViewMode("grid")} aria-label="Grid view" className={`rounded-md p-2 transition-colors ${viewMode === "grid" ? "bg-highlight text-highlight-foreground" : "text-muted-foreground hover:text-foreground"}`}>
                   <Grid2X2 className="h-4 w-4" />
@@ -58,9 +58,6 @@ export default function BlogArchive() {
                   <List className="h-4 w-4" />
                 </button>
               </div>
-              <a href="https://parmesh-bhatt.hashnode.dev" target="_blank" rel="noopener noreferrer" className="hidden items-center gap-1 text-sm font-semibold text-highlight hover:underline sm:inline-flex">
-                Read on Hashnode <ArrowUpRight className="h-4 w-4" />
-              </a>
             </div>
           </div>
           {isLoading ? (
