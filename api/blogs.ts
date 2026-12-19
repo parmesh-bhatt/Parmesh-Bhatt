@@ -18,6 +18,7 @@ export default async function handler(_req: VercelRequest, res: VercelResponse) 
         link: post.link,
         date: post.isoDate || post.pubDate,
         description: post.contentSnippet,
+        content: post["content:encoded"] || post.content,
       }))
     )
   } catch (error) {

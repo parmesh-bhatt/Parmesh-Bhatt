@@ -3,5 +3,8 @@
   "devCommand": "npm run dev -- --port $PORT",
   "buildCommand": "pnpm run build",
   "installCommand": "corepack enable && pnpm install",
-  "rewrites": [{ "source": "/blogs", "destination": "/" }]
+  "rewrites": [
+    { "source": "/blogs", "destination": "/" },
+    { "source": "/blogs/:slug", "destination": "/" }
+  ]
 }

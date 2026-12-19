@@ -10,12 +10,30 @@ import Experience from "@/components/sections/Experience"
 import Blogs from "@/components/sections/Blogs"
 import Contact from "@/components/sections/Contact"
 import BlogArchive from "@/components/BlogArchive"
+import BlogPostPage from "@/components/BlogPostPage"
 import { Toaster } from "@/components/ui/sonner"
 import { smoothEase } from "@/lib/animations"
 
 export default function App() {
-  if (window.location.hostname === "blogs.parmeshbhatt.com" || window.location.pathname === "/blogs") {
+  const [pathname, setPathname] = useState(window.location.pathname)
+
+  useEffect(() => {
+    const handlePopState = () => setPathname(window.location.pathname)
+    window.addEventListener("popstate", handlePopState)
+    return () => window.removeEventListener("popstate", handlePopState)
+  }, [])
+
+  if (window.location.hostname === "blogs.parmeshbhatt.com") {
+    const slug = pathname.slice(1)
+    return slug ? <BlogPostPage slug={slug} /> : <BlogArchive />
+  }
+
+  if (pathname === "/blogs") {
     return <BlogArchive />
+  }
+
+  if (pathname.startsWith("/blogs/")) {
+    return <BlogPostPage slug={pathname.slice("/blogs/".length)} />
   }
 
   const [showScrollTop, setShowScrollTop] = useState(false)
