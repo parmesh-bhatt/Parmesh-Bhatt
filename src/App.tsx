@@ -7,11 +7,17 @@ import About from "@/components/sections/About"
 import Skills from "@/components/sections/Skills"
 import Projects from "@/components/sections/Projects"
 import Experience from "@/components/sections/Experience"
+import Blogs from "@/components/sections/Blogs"
 import Contact from "@/components/sections/Contact"
+import BlogArchive from "@/components/BlogArchive"
 import { Toaster } from "@/components/ui/sonner"
 import { smoothEase } from "@/lib/animations"
 
 export default function App() {
+  if (window.location.hostname === "blogs.parmeshbhatt.com" || window.location.pathname === "/blogs") {
+    return <BlogArchive />
+  }
+
   const [showScrollTop, setShowScrollTop] = useState(false)
   const isBlockedRoute = /^\/education\/?$/i.test(window.location.pathname)
 
@@ -68,6 +74,7 @@ export default function App() {
         <Skills />
         <Projects />
         <Experience />
+        <Blogs />
         <Contact />
       </main>
       <footer className="relative z-10 border-t border-border bg-background/50 backdrop-blur-sm">
