@@ -2,7 +2,7 @@
 
 # Hi, I'm Parmesh Bhatt 👋
 
-### Software Developer · Full-Stack Developer · Product Builder
+### Software Engineer · Product Builder · System Designer
 
 <p align="center">
   <a href="https://github.com/parmesh-bhatt">
@@ -62,12 +62,12 @@
 ## 👨‍💻 About Me
 
 <p>
-  I'm a Software Developer focused on building full-stack web applications,
+  I'm a Software Engineer focused on building full-stack web applications,
   backend systems, and practical digital products.
 </p>
 
 <ul>
-  <li>💼 Currently working as a <strong>Web App Developer at WeeTech Solution Pvt Ltd</strong></li>
+  <li>💼 Currently working as a <strong>Software Engineer at WeeTech Solution Pvt Ltd</strong></li>
   <li>🚀 Building <strong>RitualPlanner</strong>, a modern platform for Karmakand professionals</li>
   <li>🧩 Interested in scalable backend architecture, clean code, and thoughtful product design</li>
   <li>💻 Working across modern frontend and backend technologies</li>
