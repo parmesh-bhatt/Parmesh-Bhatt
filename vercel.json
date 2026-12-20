@@ -4,6 +4,16 @@
   "buildCommand": "pnpm run build",
   "installCommand": "corepack enable && pnpm install",
   "rewrites": [
+    {
+      "source": "/api/:path*",
+      "has": [{ "type": "host", "value": "blogs.parmeshbhatt.com" }],
+      "destination": "/api/:path*"
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "blogs.parmeshbhatt.com" }],
+      "destination": "/"
+    },
     { "source": "/blogs", "destination": "/" },
     { "source": "/blogs/:slug", "destination": "/" }
   ]
